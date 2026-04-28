@@ -1,50 +1,85 @@
-# Welcome to your Expo app 👋
+# 📢 StudentVoice
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+> *Menyuarakan cerita, berbagi kenangan, dan tetap update dengan dunia sekitarmu.*
 
-## Get started
+Selamat datang di **StudentVoice**! Ini adalah platform jejaring sosial modern dan portal berita yang dibangun khusus dengan desain antarmuka (*UI*) yang elegan, performa tinggi, dan fitur yang melimpah. 
 
-1. Install dependencies
+Proyek ini menggunakan arsitektur **Terpisah (Decoupled)** yang membagi *Backend* dan *Frontend* menjadi dua lingkungan/repositori yang berbeda.
 
+---
+
+## 🏗️ Arsitektur Teknologi
+
+Aplikasi ini ditenagai oleh kombinasi teknologi modern:
+
+### 📱 Frontend (React Native + Expo)
+- **Framework:** Expo & React Native.
+- **Navigasi:** Expo Router (File-based routing) untuk navigasi tab dan layar yang sangat mulus.
+- **Desain UI:** Komponen dirakit kustom dengan memperhatikan detail (elevasi bayangan, *border-radius*, palet warna dinamis) serta dihias menggunakan *font* **Plus Jakarta Sans** agar terlihat premium.
+- **State & Data:** Menggunakan React Hooks modern (`useState`, `useCallback`, `useFocusEffect`) dan AsyncStorage untuk manajemen sesi.
+- **Konektivitas Eksternal:** Mengambil berita secara *real-time* dari RSS Feed (CNN Indonesia) yang diformat menjadi JSON.
+
+### ⚙️ Backend (Laravel)
+- **Framework:** Laravel (PHP).
+- **Autentikasi:** Laravel Sanctum (Token-based API authentication).
+- **Fungsi Utama:** Menyediakan RESTful API untuk Registrasi, Login, Manajemen Profil (Nama, Email, Bio, Avatar), dan interaksi postingan (Upload Gambar, *Like*, *Repost*).
+- **Database:** MySQL.
+
+---
+
+## ✨ Fitur Unggulan
+
+1. **Jejaring Sosial Interaktif**
+   - Buat postingan dengan teks dan gambar (*Create Post*).
+   - Berikan *Like* dan bagikan ulang (*Repost*) cerita teman-temanmu.
+   - Halaman detail postingan yang reaktif dan *clean*.
+
+2. **Explore: Portal Berita Dinamis**
+   - Halaman sentral untuk menjelajahi berita-berita viral saat ini.
+   - **Horizontal Trending Carousel**: Menggeser berita terpanas bergaya *cover image* besar dengan lencana kategori.
+   - **Vertical Lazy Load**: Daftar berita terbaru berformat daftar (list) vertikal yang dioptimalkan agar tidak patah-patah (*lag*) saat di-scroll.
+
+3. **Manajemen Profil & Kenangan**
+   - *Masonry-style grid layout* untuk menampilkan semua "Kenangan" (postingan bergambar) yang pernah diunggah.
+   - Edit Profil instan (*Nama, Email, Bio*) dengan form validasi dan Modal Notifikasi Sukses kustom yang sangat interaktif.
+   - Fitur unggah/ganti foto profil (*Avatar*) langsung dari galeri HP.
+
+---
+
+## 🚀 Cara Menjalankan Proyek Ini (Local Setup)
+
+Karena arsitekturnya terpisah, kamu perlu menyalakan kedua *server* secara bersamaan agar aplikasi dapat berkomunikasi.
+
+### Langkah 1: Jalankan Backend (Laravel)
+1. Buka terminal dan arahkan ke folder Laravel (`StudentVoice`).
+2. Pastikan servis database MySQL milikmu menyala (bisa menggunakan XAMPP, Laragon, dsb).
+3. Jalankan perintah dewa ini:
    ```bash
-   npm install
+   composer run dev
+   ```
+   *(Skrip ini biasanya akan menyalakan server di `localhost:8000`, worker untuk queue, dll).*
+
+### Langkah 2: Konfigurasi IP Jaringan
+Agar emulator atau HP-mu bisa mengambil data dari komputermu, hindari penggunaan `localhost`.
+1. Buka terminal baru, ketik `ipconfig` (Windows) atau `ifconfig` (Mac/Linux), dan temukan **IPv4 Address** yang aktif (contoh: `172.16.0.95`).
+2. Buka kode Frontend (`Studentpoice`) dan buka file `constants/api.ts`.
+3. Ubah *endpoint* target menjadi IP-mu:
+   ```typescript
+   export const API_BASE_URL = 'http://172.16.0.95:8000/api';
    ```
 
-2. Start the app
-
+### Langkah 3: Jalankan Frontend (React Native / Expo)
+1. Buka terminal di folder Frontend (`Studentpoice`).
+2. Mulai *bundler* dengan perintah:
    ```bash
-   npx expo start
+   npm start
    ```
+3. Buka aplikasi **Expo Go** di ponselmu dan pindai kode QR yang muncul, atau tekan tombol `a` di terminal untuk membukanya di Emulator Android.
 
-In the output, you'll find options to open the app in a
+---
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## 🎨 Filosofi Desain
+Kami sangat tidak setuju dengan UI aplikasi yang kaku! Oleh karena itu, aplikasi ini menghindari penggunaan komponen standar mentah (*default components*). Setiap *Card*, tombol, bar pencarian, hingga notifikasi telah didesain sedemikian rupa dengan *border radius* melengkung, ikon yang seragam, dan tata letak hierarki visual yang jelas untuk memastikan kenyamanan dan pengalaman kelas atas bagi para penggunanya.
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+---
+**Dirancang dan diselesaikan dengan bangga. 💻✨**
